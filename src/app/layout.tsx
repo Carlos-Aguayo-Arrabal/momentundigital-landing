@@ -1,11 +1,15 @@
 import type { Metadata } from 'next'
 import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics'
+import { Inter_Tight } from 'next/font/google'
 import './globals.css'
+import './brand.css'
+
+const interTight = Inter_Tight({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-inter-tight', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://momentundigital.com'),
   title: { default: 'Desarrollo SaaS a medida y automatización | MOMENTUNDIGITAL', template: '%s | MOMENTUNDIGITAL' },
-  description: 'Diseñamos y desarrollamos productos SaaS, MVP y automatizaciones con IA para empresas. Estrategia, UX y tecnología en un único equipo.',
+  description: 'Tiendas online, webs, automatización con IA y software a medida para pequeñas empresas. Carlos Aguayo y Momentun Digital: negocio, diseño y desarrollo en un mismo sitio.',
   alternates: { canonical: '/' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
   openGraph: {
@@ -26,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="es">
+    <html lang="es" className={interTight.variable}>
       <body>{children}<GoogleAnalytics measurementId={process.env.NEXT_PUBLIC_GA_ID} /></body>
     </html>
   )
