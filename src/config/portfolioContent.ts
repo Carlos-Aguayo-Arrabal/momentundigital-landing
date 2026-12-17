@@ -12,9 +12,12 @@ export interface ToolItem {
   description: string
   url?: string
   urlLabel?: string
+  cover: string
+  brand?: string
 }
 
 const IMG = '/images/trabajos'
+const COVER = '/images/miniportadas'
 
 export const WORK_ITEMS: WorkItem[] = [
   { name: 'Momentun Digital', kind: 'Web del estudio', description: 'La web que estás viendo: qué hago, cómo trabajo y un diagnóstico gratuito de 30 minutos para empezar.', url: 'https://momentundigital.com/', host: 'momentundigital.com', image: `${IMG}/momentun.jpg` },
@@ -27,18 +30,51 @@ export const WORK_ITEMS: WorkItem[] = [
 export const APP_ITEMS: ToolItem[] = [
   {
     name: 'FactuOrden',
-    description: 'Sube facturas en PDF o foto, extrae sus datos con OCR y revisa posibles duplicados antes de exportar la documentación para la asesoría.',
+    description: 'OCR y revisión de facturas.',
     url: '/videos/VideoPromocional_Factuorden.mp4',
     urlLabel: 'Ver vídeo explicativo',
+    cover: `${COVER}/factuorden.webp`,
+    brand: `${COVER}/marca-factuorden.webp`,
   },
-  { name: 'Catadora virtual', description: 'Asistente con IA que recomienda aceites según el uso y el gusto. Hecha con n8n.', url: 'https://aovedigital.es/#ejemplo' },
-  { name: 'Radar inmobiliario', description: 'Bots en un servidor que vigilan portales inmobiliarios y avisan por Telegram de cada anuncio nuevo.' },
-  { name: 'Oasis de la Vega', description: 'Web inmobiliaria en la que el edificio se construye a medida que haces scroll.' },
+  {
+    name: 'Catadora Virtual',
+    description: 'Recomendaciones de aceite con IA.',
+    url: 'https://aovedigital.es/#ejemplo',
+    cover: `${COVER}/catadora-virtual.webp`,
+  },
+  {
+    name: 'Radar Inmobiliario',
+    description: 'Avisos de nuevos anuncios por Telegram.',
+    cover: `${COVER}/radar-inmobiliario.webp`,
+  },
+  {
+    name: 'Oasis de la Vega',
+    description: 'Presentación inmobiliaria interactiva.',
+    cover: `${COVER}/oasis-de-la-vega.webp`,
+    brand: `${COVER}/marca-oasis.webp`,
+  },
 ]
 
 export const TOOL_ITEMS: ToolItem[] = [
-  { name: 'Visor 360° de botella', description: 'Modelo 3D que se gira con el ratón o el teclado, para fichas de aceite.', url: 'https://aovedigital.es/#ficha-360' },
-  { name: 'Cashflow por distritos', description: 'Ranking de rentabilidad bruta por alquiler de los distritos de cualquier municipio.' },
-  { name: 'Analizador de notas simples', description: 'Lee una nota simple registral y devuelve un informe PDF con titularidad, cargas y alertas.' },
-  { name: 'Propuesta para almazaras', description: 'Maqueta «Tu tienda ya está hecha» en HTML y PDF, con un anuncio vertical de 14 segundos.' },
+  {
+    name: 'Visor 360° de botella',
+    description: 'Explora el producto desde todos los ángulos.',
+    url: 'https://aovedigital.es/#ficha-360',
+    cover: `${COVER}/visor-botella.webp`,
+  },
+  {
+    name: 'Cashflow por distritos',
+    description: 'Rentabilidad bruta de alquiler por zona.',
+    cover: `${COVER}/cashflow-distritos.webp`,
+  },
+  {
+    name: 'Analizador de notas simples',
+    description: 'Titularidad, cargas y alertas registrales.',
+    cover: `${COVER}/notas-simples.webp`,
+  },
+  {
+    name: 'Propuesta para almazaras',
+    description: 'Maqueta de tienda para vender aceite.',
+    cover: `${COVER}/propuesta-almazaras.webp`,
+  },
 ]

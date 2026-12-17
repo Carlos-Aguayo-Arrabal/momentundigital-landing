@@ -56,12 +56,31 @@ function ToolList({ title, items }: { title: string; items: ToolItem[] }) {
   return (
     <div>
       <h3>{title}</h3>
-      <ul>
+      <ul className="md-tool-grid" role="list">
         {items.map((item) => (
-          <li key={item.name}>
-            <b>{item.name}</b>
-            {item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.urlLabel ?? 'Verla'} ↗</a> : <em>Uso interno</em>}
-            <span>{item.description}</span>
+          <li key={item.name} className="md-tool-card">
+            <div className="md-tool-cover">
+              <Image
+                src={item.cover}
+                alt=""
+                fill
+                sizes="(max-width: 520px) 90vw, (max-width: 960px) 45vw, 320px"
+              />
+              {item.brand && (
+                <div className="md-tool-brand">
+                  <Image src={item.brand} alt="" fill sizes="68px" />
+                </div>
+              )}
+            </div>
+            <div className="md-tool-body">
+              <h4>{item.name}</h4>
+              <p>{item.description}</p>
+              {item.url ? (
+                <a href={item.url} target="_blank" rel="noopener noreferrer">
+                  {item.urlLabel ?? 'Verla'} <span aria-hidden="true">↗</span>
+                </a>
+              ) : <span className="md-tool-status">Uso interno</span>}
+            </div>
           </li>
         ))}
       </ul>
