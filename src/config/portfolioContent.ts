@@ -11,6 +11,7 @@ export interface ToolItem {
   name: string
   description: string
   url?: string
+  urlLabel?: string
 }
 
 const IMG = '/images/trabajos'
@@ -24,6 +25,12 @@ export const WORK_ITEMS: WorkItem[] = [
 ]
 
 export const APP_ITEMS: ToolItem[] = [
+  {
+    name: 'FactuOrden',
+    description: 'Sube facturas en PDF o foto, extrae sus datos con OCR y revisa posibles duplicados antes de exportar la documentación para la asesoría.',
+    url: '/videos/VideoPromocional_Factuorden.mp4',
+    urlLabel: 'Ver vídeo explicativo',
+  },
   { name: 'Catadora virtual', description: 'Asistente con IA que recomienda aceites según el uso y el gusto. Hecha con n8n.', url: 'https://aovedigital.es/#ejemplo' },
   { name: 'Radar inmobiliario', description: 'Bots en un servidor que vigilan portales inmobiliarios y avisan por Telegram de cada anuncio nuevo.' },
   { name: 'Oasis de la Vega', description: 'Web inmobiliaria en la que el edificio se construye a medida que haces scroll.' },

@@ -60,7 +60,7 @@ function ToolList({ title, items }: { title: string; items: ToolItem[] }) {
         {items.map((item) => (
           <li key={item.name}>
             <b>{item.name}</b>
-            {item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">Verla ↗</a> : <em>Uso interno</em>}
+            {item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.urlLabel ?? 'Verla'} ↗</a> : <em>Uso interno</em>}
             <span>{item.description}</span>
           </li>
         ))}
