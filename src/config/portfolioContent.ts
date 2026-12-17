@@ -47,12 +47,6 @@ export const APP_ITEMS: ToolItem[] = [
     description: 'Avisos de nuevos anuncios por Telegram.',
     cover: `${COVER}/radar-inmobiliario.webp`,
   },
-  {
-    name: 'Oasis de la Vega',
-    description: 'Presentación inmobiliaria interactiva.',
-    cover: `${COVER}/oasis-de-la-vega.webp`,
-    brand: `${COVER}/marca-oasis.webp`,
-  },
 ]
 
 export const TOOL_ITEMS: ToolItem[] = [
