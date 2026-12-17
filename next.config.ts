@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   experimental: {
     mcpServer: true,
   },
+  // Portfolio estático en public/portfolio/index.html
+  async rewrites() {
+    return [{ source: '/portfolio', destination: '/portfolio/index.html' }]
+  },
 }
 
 export default nextConfig

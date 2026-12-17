@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Momentun Digital portfolio</title>
+<meta name="claude:search" content="Portfolio de un estudio de producto digital con capturas reales de sus webs, tiendas online y herramientas. Se recorre con scroll: un símbolo MD que se abre como una ventana, un cartel en blanco y negro que se tiñe de rojo, un carrusel de proyectos y un menú lateral en forma de regla. Estilo editorial en crema, negro y rojo bermellón.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cream:#efece5;--paper:#f7f5f0;--ink:#1b1b19;--soft:#66635c;--line:#d6d2c8;--red:#d8452e;--dark:#161614;--bg:var(--cream)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(64px,9vw,128px);padding-left:max(6vw,16px);padding-right:max(6vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+@media(min-width:901px){.wrap{max-width:min(1180px,calc(100vw - 260px))}}
+h1,h2,h3{font-weight:800;line-height:1.02;margin:0;letter-spacing:-.035em}
+h2{font-size:clamp(34px,5.6vw,64px)}
+p{max-width:62ch}
+.kick{font-size:15px;font-weight:600;color:var(--soft);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:22px;height:2px;background:var(--red)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:var(--ink);color:#fff;padding:10px 14px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(4vw,16px);color:var(--fx,#fff);transition:color .3s}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em;text-decoration:none;font-size:15px}
+.brand b{display:grid;place-items:center;width:32px;height:32px;border:1.5px solid currentColor;font-size:12px;letter-spacing:0}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+@media(max-width:480px){.brand{font-size:0;gap:0}.brand b{font-size:12px}}
+
+/* rail menu */
+.rail{position:fixed;left:max(2.2vw,14px);top:50%;transform:translateY(-50%);z-index:20;color:var(--fs,#fff);transition:color .3s;display:flex;gap:14px}
+.rail .track{width:2px;background:color-mix(in srgb,currentColor 22%,transparent);position:relative}
+.rail .track i{position:absolute;left:0;top:0;width:2px;height:0;background:var(--red)}
+.rail ol{list-style:none;margin:0;padding:6px 0;display:grid;gap:20px}
+.rail a{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:24px;font-size:14px;font-weight:600}
+.rail a::before{content:"";width:12px;height:2px;background:currentColor;opacity:.55;transition:width .35s cubic-bezier(.2,.8,.2,1),background .35s,opacity .35s}
+.rail a span{opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s;white-space:nowrap}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;transform:none}
+.rail a span{background:var(--paper);color:var(--ink);padding:3px 8px;font-size:13px}
+.rail a.on::before{width:40px;background:var(--red);opacity:1}
+.rail a:hover::before{width:26px;opacity:1}
+.rail .where{position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:var(--red);transition:top .4s cubic-bezier(.2,.8,.2,1)}
+.rail .num{position:absolute;left:-2px;bottom:calc(100% + 18px);font-size:11px;font-weight:600;letter-spacing:.08em;opacity:.7;white-space:nowrap}
+.rail .num em{font-style:normal;color:var(--red);opacity:1}
+@media(max-width:900px){.rail{display:none}}
+
+/* intro + poster */
+.cartel{height:360vh;position:relative;background:#e6e3dc}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.veil{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.veil path{fill:none;stroke-width:44;stroke-linecap:square;stroke-linejoin:miter}
+.mg path{stroke:#000}.lg path{stroke:#fff;stroke-dasharray:1600;animation:draw 2.2s cubic-bezier(.7,0,.2,1) both}
+.lg path+path{animation-delay:.35s}
+@keyframes draw{from{stroke-dashoffset:1600}}
+.cue{position:absolute;z-index:6;bottom:28px;left:50%;translate:-50% 0;display:grid;justify-items:center;gap:6px;text-decoration:none;font-size:13px;color:#fff;opacity:calc(1 - var(--mp,0)*4)}
+.cue span{width:18px;height:28px;border:1.5px solid #fff;border-radius:10px;position:relative}
+.cue span::after{content:"";position:absolute;left:50%;top:6px;width:2px;height:6px;background:#fff;translate:-50% 0;animation:cue 1.6s infinite}
+@keyframes cue{to{transform:translateY(8px);opacity:0}}
+.poster{position:absolute;inset:0;isolation:isolate}
+.poster.color{z-index:1;clip-path:inset(0 0 0 calc((1 - var(--wp,0))*100%))}
+.mono{background:linear-gradient(#efede8,#d7d4cc)}
+.color{background:var(--red)}
+.mono img{filter:grayscale(1) contrast(1.05)}
+.giant{position:absolute;left:0;bottom:-.14em;font-weight:800;font-size:clamp(64px,14vw,230px);line-height:1;letter-spacing:-.05em;white-space:nowrap;transform:translateX(calc(6% - var(--gp,0)*40%));pointer-events:none}
+.mono .giant{color:rgba(27,27,25,.13)}.color .giant{color:rgba(0,0,0,.12)}
+.scene{position:absolute;right:4vw;bottom:calc(min(14vw,230px)*.78 + 2svh);width:min(50vw,820px);height:min(56svh,540px)}
+.lap{position:absolute;left:0;bottom:8%;width:76%}
+.lap .scr{border:9px solid #1b1b19;border-bottom-width:12px;border-radius:12px 12px 0 0;background:#1b1b19;overflow:hidden;aspect-ratio:16/10}
+.lap .scr img{width:100%;height:100%;object-fit:cover;object-position:top}
+.lap .base{height:14px;margin:0 -6%;background:linear-gradient(#2b2b29,#111);border-radius:0 0 14px 14px}
+.phone{position:absolute;right:4%;bottom:0;width:23%;aspect-ratio:9/19;background:#111;border-radius:28px;padding:7px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:22px}
+.hcopy{position:absolute;left:max(12vw,180px);top:50%;transform:translateY(-50%);z-index:2;width:min(440px,calc(46vw - 200px))}
+.hcopy h1{font-size:clamp(32px,3.6vw,58px)}
+.hcopy p{font-size:18px;margin:18px 0 26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
+.color .hcopy{color:#fff;opacity:clamp(0,calc(var(--wp,0)*3 - 1.6),1)}
+.color .kick{color:#fff}.color .kick::before{background:#fff}.color .btn{background:#fff;color:var(--ink)}
+@media(max-width:900px){.hcopy{left:max(6vw,16px);top:92px;transform:none;width:auto;right:max(6vw,16px)}.hcopy p{font-size:16px;margin:12px 0 18px}.scene{left:5vw;right:5vw;width:auto;height:36svh;bottom:calc(max(64px,14vw)*.78 + 2svh)}.lap{width:82%}.phone{width:27%;right:0}}
+
+/* work */
+#trabajo{background:var(--dark);color:#f3f1ec}
+.whead{display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between;margin-bottom:34px}
+.whead p{color:#b4b0a7;margin:14px 0 0}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border:1.5px solid #f3f1ec;background:transparent;color:#f3f1ec;font-size:20px;cursor:pointer}
+.arrows button:disabled{opacity:.3;cursor:default}
+.pin{position:relative}
+.stick{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden;padding-top:60px}
+.stick .wrap{width:100%}
+.reel{display:flex;gap:26px;will-change:transform}
+.shot img{max-height:42svh;object-fit:cover;object-position:top}
+@media(max-width:760px){.stick .whead p{display:none}.stick .whead{margin-bottom:22px}.shot img{max-height:34svh}}
+@media(prefers-reduced-motion:reduce){.pin{height:auto!important}.stick{position:static;height:auto}.reel{overflow-x:auto;transform:none!important}}
+.card{flex:0 0 min(500px,80vw);display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit;transition:transform .25s}
+.card:hover{transform:translateY(-2px)}
+.shot{background:#2a2925;border-radius:10px;overflow:hidden}
+.shot .bar{display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;background:#2f2e2a;font-size:12px;color:#9d998f}
+.shot .bar i{width:8px;height:8px;border-radius:50%;background:#4a4842}
+.shot .bar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot img{aspect-ratio:16/10;width:100%;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .shot img{transform:scale(1.03)}
+.meta{font-size:14px;color:#a7a39a}
+.card h3{font-size:28px}
+.card p{margin:0;color:#d0cdc5;font-size:16px}
+.card .lnk{font-weight:700;font-size:15px;color:#fff;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;overflow-wrap:anywhere}
+.more{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.more h3{font-size:22px;margin-bottom:8px}
+.more ul{list-style:none;margin:0;padding:0}
+.more li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:16px 0;border-top:1px solid #34332e}
+.more li b{font-weight:700}
+.more li span{grid-column:1/-1;color:#b4b0a7;font-size:15px}
+.more li a{font-size:14px;font-weight:700;color:#fff}
+.more li em{font-style:normal;font-size:14px;color:#8d897f}
+@media(max-width:760px){.more{grid-template-columns:1fr}}
+
+/* studio */
+.studio{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.studio p{font-size:19px}
+.brands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(44px,6vw,80px)}
+.brandc{display:grid;grid-template-rows:auto 1fr;text-decoration:none;background:var(--paper);border:1px solid var(--line);transition:transform .25s}
+.brandc:hover{transform:translateY(-2px)}
+.brandc img{aspect-ratio:16/8;width:100%;object-fit:cover;object-position:top}
+.brandc div{padding:24px 26px 28px;display:grid;gap:10px}
+.brandc h3{font-size:30px}
+.brandc p{margin:0;color:var(--soft)}
+.brandc .go{font-weight:700;color:var(--red)}
+@media(max-width:760px){.studio,.brands{grid-template-columns:1fr}}
+
+/* process */
+#proceso{background:var(--paper);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px;border-top:2px solid var(--ink)}
+.step{padding:22px 22px 8px 0}
+.step .w{font-size:14px;font-weight:600;color:var(--red)}
+.step strong{display:block;font-size:24px;letter-spacing:-.02em;margin:6px 0}
+.step span{color:var(--soft);font-size:16px}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.about blockquote{margin:0;font-size:clamp(26px,3vw,38px);line-height:1.15;font-weight:600;letter-spacing:-.02em}
+.about blockquote::before{content:"";display:block;width:44px;height:4px;background:var(--red);margin-bottom:22px}
+.about p{font-size:18px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+
+/* contact */
+#contacto{background:var(--red);color:#fff}
+#contacto h2{font-size:clamp(48px,11vw,150px);letter-spacing:-.05em}
+#contacto p{font-size:19px;margin:18px 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+#contacto .btn{background:#fff;color:var(--ink)}
+#contacto .btn.ghost{background:transparent;color:#fff;border:1.5px solid #fff}
+.mail{margin-top:22px;font-size:16px}
+footer{background:var(--dark);color:#a7a39a;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:14px}
+footer .brand{color:#fff}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.veil,.cue{display:none}.giant{transform:none!important}.cartel{height:100svh}.poster.color{clip-path:inset(0 0 0 50%)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#trabajo">Saltar al contenido</a>
+
+<header>
+  <a class="brand" href="#inicio"><b>MD</b>MOMENTUNDIGITAL</a>
+  <a class="cta" href="#contacto">Hablemos ↗</a>
+</header>
+
+<nav class="rail" aria-label="Secciones">
+  <b class="num" aria-hidden="true"><em>01</em> / 06</b>
+  <div class="track"><i></i><span class="where"></span></div>
+  <ol>
+    <li><a href="#inicio" data-s="inicio"><span>Inicio</span></a></li>
+    <li><a href="#trabajo" data-s="trabajo"><span>Trabajo</span></a></li>
+    <li><a href="#estudio" data-s="estudio"><span>Estudio</span></a></li>
+    <li><a href="#proceso" data-s="proceso"><span>Cómo trabajo</span></a></li>
+    <li><a href="#sobre" data-s="sobre"><span>Quién soy</span></a></li>
+    <li><a href="#contacto" data-s="contacto"><span>Contacto</span></a></li>
+  </ol>
+</nav>
+
+<main>
+  <section id="inicio" class="cartel" aria-label="Presentación">
+    <div class="stick">
+      <svg class="veil" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><mask id="hole" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000"><rect width="1000" height="1000" fill="#fff"/><g class="mg"><g transform="translate(-300 -305)"><path d="M70 470 V140 L215 320 L360 140 V470"/><path d="M382 140 H400 C490 140 535 215 535 305 C535 395 490 470 400 470 H382"/></g></g></mask></defs>
+        <rect width="1000" height="1000" fill="#161614" mask="url(#hole)"/>
+        <g class="lg"><g transform="translate(-300 -305)"><path d="M70 470 V140 L215 320 L360 140 V470"/><path d="M382 140 H400 C490 140 535 215 535 305 C535 395 490 470 400 470 H382"/></g></g>
+      </svg>
+      <a class="cue" href="#trabajo"><span></span>Desliza</a>
+
+      <div class="poster mono" aria-hidden="true">
+        <div class="giant">Momentun</div>
+        <div class="scene">
+          <div class="lap"><div class="scr"><img src="/portfolio/img/momentun.jpg" alt=""></div><div class="base"></div></div>
+          <div class="phone"><img src="/portfolio/img/aguasanta-m.jpg" alt=""></div>
+        </div>
+        <div class="hcopy"><p class="kick">Carlos Aguayo · Momentun Digital</p><h1>Hago webs y herramientas para negocios de verdad.</h1><p>Tiendas online, webs y pequeñas apps para empresas que quieren vender más sin pelearse con la tecnología.</p><span class="btn">Ver el trabajo ↓</span></div>
+      </div>
+      <div class="poster color">
+        <div class="giant" aria-hidden="true">Momentun</div>
+        <div class="scene">
+          <div class="lap"><div class="scr"><img src="/portfolio/img/momentun.jpg" alt="Captura de la web de Momentun Digital"></div><div class="base"></div></div>
+          <div class="phone"><img src="/portfolio/img/aguasanta-m.jpg" alt="Captura de la tienda de Agua Santa en el móvil"></div>
+        </div>
+        <div class="hcopy"><p class="kick">Carlos Aguayo · Momentun Digital</p><h1>Hago webs y herramientas para negocios de verdad.</h1><p>Tiendas online, webs y pequeñas apps para empresas que quieren vender más sin pelearse con la tecnología.</p><a class="btn" href="#trabajo">Ver el trabajo ↓</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trabajo" data-tone="dark" class="band" aria-labelledby="t-trabajo">
+    <div class="pin" id="pin"><div class="stick"><div class="wrap">
+      <div class="whead">
+        <div><p class="kick" style="color:#b4b0a7">Trabajo reciente</p><h2 id="t-trabajo">Webs en marcha</h2><p>Todas están publicadas. Pulsa en cualquiera para verla funcionando.</p></div>
+        <div class="arrows"><button type="button" id="prev" aria-label="Proyecto anterior">←</button><button type="button" id="next" aria-label="Proyecto siguiente">→</button></div>
+      </div>
+      <div class="reel" id="track" aria-label="Proyectos"></div>
+    </div></div></div>
+    <div class="wrap">
+      <div class="more">
+        <div><h3>Apps y automatizaciones</h3><ul id="apps"></ul></div>
+        <div><h3>Herramientas a medida</h3><ul id="tools"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="estudio" data-tone="light" class="band" aria-labelledby="t-estudio">
+    <div class="wrap">
+      <div class="studio">
+        <div><p class="kick">El estudio</p><h2 id="t-estudio">Menos proveedores. Más producto.</h2></div>
+        <div>
+          <p>Momentun Digital es mi estudio. Junto negocio, diseño y desarrollo en un mismo sitio, así las decisiones no se pierden entre intermediarios.</p>
+          <p>Antes de escribir una línea de código pregunto tres cosas: quién lo va a usar, qué tiene que resolver y qué podemos dejar fuera.</p>
+        </div>
+      </div>
+      <div class="brands">
+        <a class="brandc" href="https://momentundigital.com/"><img src="/portfolio/img/momentun.jpg" alt="Portada de momentundigital.com" loading="lazy"><div><h3>Momentun Digital</h3><p>CRM a medida, portales de clientes, automatización con IA, reservas y SaaS por suscripción.</p><span class="go">momentundigital.com ↗</span></div></a>
+        <a class="brandc" href="https://aovedigital.es/"><img src="/portfolio/img/aove.jpg" alt="Portada de aovedigital.es" loading="lazy"><div><h3>AOVE Digital</h3><p>Mi marca para almazaras y cooperativas: tienda online propia, pagos con tarjeta y Bizum, envíos y fotos de producto.</p><span class="go">aovedigital.es ↗</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso" data-tone="light" class="band" aria-labelledby="t-proceso">
+    <div class="wrap">
+      <p class="kick">Cómo trabajo</p>
+      <h2 id="t-proceso">De la idea a producción en unas seis semanas.</h2>
+      <div class="steps" id="steps"></div>
+    </div>
+  </section>
+
+  <section id="sobre" data-tone="light" class="band" aria-labelledby="t-sobre">
+    <div class="wrap about">
+      <div>
+        <p class="kick">Quién soy</p>
+        <h2 id="t-sobre">Carlos Aguayo</h2>
+        <p>Nací en Torredonjimeno (Jaén), entre olivos, y hoy vivo en Almería. Con Momentun ayudo a pequeñas empresas a vender más con tecnología e inteligencia artificial.</p>
+        <p>Me hablas a mí directamente, sin intermediarios ni centralitas.</p>
+      </div>
+      <blockquote>Una web tiene que servir para algo: que te encuentren, que te compren o que te ahorre horas. Si no, sobra.</blockquote>
+    </div>
+  </section>
+
+  <section id="contacto" data-tone="dark" class="band" aria-labelledby="t-contacto">
+    <div class="wrap">
+      <p class="kick" style="color:#fff">Diagnóstico gratuito · 30 minutos</p>
+      <h2 id="t-contacto">¿Hablamos?</h2>
+      <p>Cuéntame qué quieres construir y te digo, sin compromiso, cómo lo plantearía.</p>
+      <div class="ctas">
+        <a class="btn" href="https://cal.com/momentundigital/diagnostico">Reservar llamada ↗</a>
+        <a class="btn ghost" href="https://momentundigital.com/#diagnostico">Escribir desde la web ↗</a>
+      </div>
+      <p class="mail">contacto@momentundigital.com</p>
+    </div>
+  </section>
+</main>
+
+<footer data-tone="dark" class="band" style="padding-block:28px">
+  <span class="brand"><b>MD</b>MOMENTUNDIGITAL</span>
+  <span>© 2026 Momentun Digital · AOVE Digital es una marca de Momentun Digital</span>
+  <a href="#inicio">Volver arriba ↑</a>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const W=[
+ {n:'Momentun Digital',k:'Web del estudio',d:'Mi propia web: qué hago, cómo trabajo y un diagnóstico gratuito de 30 minutos para empezar.',u:'https://momentundigital.com/',h:'momentundigital.com',i:'/portfolio/img/momentun.jpg'},
+ {n:'Agua Santa',k:'Tienda online de moda',d:'Marca andaluza nacida en 2005 en La Bobadilla (Jaén). Colección por categorías, carrito y cuentas de cliente.',u:'https://agua-santa.com/',h:'agua-santa.com',i:'/portfolio/img/aguasanta.jpg'},
+ {n:'Kreativa3D',k:'Tienda online',d:'Mi taller de impresión 3D en Almería: regalos con nombre, personalizador 3D en la propia web y pedidos por WhatsApp.',u:'https://kreativa3d.momentundigital.com/',h:'kreativa3d.momentundigital.com',i:'/portfolio/img/kreativa.jpg'},
+ {n:'AOVE Digital',k:'Web de marca',d:'Web y guías para que almazaras y cooperativas vendan su aceite online, con demo interactiva de ficha de producto.',u:'https://aovedigital.es/',h:'aovedigital.es',i:'/portfolio/img/aove.jpg'},
+ {n:'Almazara El Olivar',k:'Tienda de ejemplo',d:'Tienda completa de una almazara ficticia que uso en las demos: catálogo, lotes de Navidad y carrito.',u:'https://demo-aove.momentundigital.com/',h:'demo-aove.momentundigital.com',i:'/portfolio/img/olivar.jpg'}
+];
+const A=[
+ {n:'Catadora virtual',d:'Asistente con IA que recomienda aceites según el uso y el gusto. Hecha con n8n.',u:'https://aovedigital.es/#ejemplo'},
+ {n:'Radar inmobiliario',d:'Bots en un servidor que vigilan portales inmobiliarios y avisan por Telegram de cada anuncio nuevo.'},
+ {n:'Oasis de la Vega',d:'Web inmobiliaria en la que el edificio se construye a medida que haces scroll.'}
+];
+const T=[
+ {n:'Visor 360° de botella',d:'Modelo 3D que se gira con el ratón o el teclado, para fichas de aceite.',u:'https://aovedigital.es/#ficha-360'},
+ {n:'Cashflow por distritos',d:'Ranking de rentabilidad bruta por alquiler de los distritos de cualquier municipio.'},
+ {n:'Analizador de notas simples',d:'Lee una nota simple registral y devuelve un informe PDF con titularidad, cargas y alertas.'},
+ {n:'Propuesta para almazaras',d:'Maqueta "Tu tienda ya está hecha" en HTML y PDF, con un anuncio vertical de 14 segundos.'}
+];
+const track=document.getElementById('track');
+track.innerHTML=W.map(p=>`<a class="card" href="${p.u}"><div class="shot"><div class="bar"><i></i><i></i><i></i><span>${esc(p.h)}</span></div><img src="${p.i}" alt="Captura de ${esc(p.n)}" loading="lazy"></div><span class="meta">${esc(p.k)}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><span class="lnk">Ver ${esc(p.h)} ↗</span></a>`).join('');
+const li=p=>`<li><b>${esc(p.n)}</b>${p.u?`<a href="${p.u}">Verla ↗</a>`:'<em>Uso interno</em>'}<span>${esc(p.d)}</span></li>`;
+document.getElementById('apps').innerHTML=A.map(li).join('');
+document.getElementById('tools').innerHTML=T.map(li).join('');
+
+const prev=document.getElementById('prev'),next=document.getElementById('next'),pin=document.getElementById('pin');
+const SLOW=2.4;let dist=0;
+const size=()=>{dist=Math.max(0,track.scrollWidth-track.parentElement.clientWidth);pin.style.height=(innerHeight+dist*SLOW)+'px';reel()};
+let reel=()=>{const run=pin.offsetHeight-innerHeight;const p=run>0?Math.min(1,Math.max(0,-pin.getBoundingClientRect().top/run)):0;track.style.transform=`translate3d(${-p*dist}px,0,0)`;prev.disabled=p<.01;next.disabled=p>.99};
+const step=d=>{const c=track.querySelector('.card');const w=(c?c.getBoundingClientRect().width+26:300)*SLOW;scrollTo({top:scrollY+d*w,behavior:'smooth'})};
+prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));
+addEventListener('scroll',()=>requestAnimationFrame(reel),{passive:true});addEventListener('resize',size);addEventListener('load',size);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){reel=()=>{}}
+size();
+
+const S=[['Semana 1','Definición','Objetivo, alcance y arquitectura'],['Semana 2','Prototipo','Pantallas y flujo revisados contigo'],['Semanas 3 a 5','Construcción','Producto funcional y conectado'],['Semana 6','Lanzamiento','En producción, con métricas']];
+document.getElementById('steps').innerHTML=S.map(s=>`<div class="step"><span class="w">${s[0]}</span><strong>${s[1]}</strong><span>${s[2]}</span></div>`).join('');
+
+const root=document.documentElement,cartel=document.getElementById('inicio'),mg=document.querySelector('.mg'),lg=document.querySelector('.lg'),veil=document.querySelector('.veil');
+const fill=document.querySelector('.rail .track i'),dot=document.querySelector('.rail .where'),links=[...document.querySelectorAll('.rail a')];
+const num=document.querySelector('.rail .num em');
+const secs=links.map(a=>document.getElementById(a.dataset.s));
+const cl=v=>Math.min(1,Math.max(0,v));
+let ticking=false;
+const upd=()=>{ticking=false;
+ const max=root.scrollHeight-innerHeight;fill.style.height=(max>0?scrollY/max*100:0)+'%';
+ const r=cartel.getBoundingClientRect(),run=r.height-innerHeight;
+ const pr=cl(-r.top/(run||1)),mp=cl((pr-.02)/.26),gp=cl((pr-.2)/.4),wp=cl((pr-.45)/.4);
+ cartel.style.setProperty('--mp',mp);cartel.style.setProperty('--gp',gp);cartel.style.setProperty('--wp',wp);
+ const sc=.62+(mp**2.2)*60,ox=-60*cl(mp*3),tf=`translate(500 500) scale(${sc}) translate(${ox} 0)`;
+ mg.setAttribute('transform',tf);lg.setAttribute('transform',tf);lg.style.opacity=cl(1-mp*12);mg.style.display=mp>.003?'':'none';veil.style.display=mp>=1?'none':'';
+ const tone=y=>{for(const el of document.elementsFromPoint(innerWidth/2,y)){if(el.closest('header,.rail'))continue;if(el.closest('#inicio'))return (mp<.5||wp>.5)?'#fff':'#1b1b19';const t=el.closest('[data-tone]');if(t)return t.dataset.tone==='dark'?'#fff':'#1b1b19'}return '#fff'};
+ root.style.setProperty('--fx',tone(36));root.style.setProperty('--fs',tone(innerHeight/2));
+ let on=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.45)on=i});
+ links.forEach((a,i)=>a.classList.toggle('on',i===on));num.textContent=String(on+1).padStart(2,'0');
+ const a=links[on];dot.style.top=(a.offsetTop+a.offsetHeight/2-4)+'px';
+};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});
+addEventListener('resize',upd);upd();
+}
+</script>
+</body>
+</html>

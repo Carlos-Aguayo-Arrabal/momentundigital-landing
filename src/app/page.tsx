@@ -57,11 +57,12 @@ export default function HomePage() {
         <nav className="factory-links" aria-label="Navegación principal">
           <a href="#soluciones">Soluciones</a>
           <a href="#proceso">Proceso</a>
+          <a href="/portfolio">Trabajos</a>
           <Link href="/recursos">Recursos</Link>
           <a href="#diagnostico">Contacto</a>
         </nav>
         <a href="#diagnostico" className="factory-button factory-button-small">Diagnóstico gratuito</a>
-        <details className="mobile-nav"><summary aria-label="Menú: abrir navegación">Menú</summary><nav aria-label="Navegación móvil"><a href="#soluciones">Soluciones</a><a href="#proceso">Proceso</a><Link href="/recursos">Recursos</Link><a href="#diagnostico">Diagnóstico</a></nav></details>
+        <details className="mobile-nav"><summary aria-label="Menú: abrir navegación">Menú</summary><nav aria-label="Navegación móvil"><a href="#soluciones">Soluciones</a><a href="#proceso">Proceso</a><a href="/portfolio">Trabajos</a><Link href="/recursos">Recursos</Link><a href="#diagnostico">Diagnóstico</a></nav></details>
       </header>
 
       <section className="factory-hero" id="contenido">
