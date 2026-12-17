@@ -5,6 +5,7 @@ export interface WorkItem {
   url: string
   host: string
   image: string
+  imageAlt?: string
 }
 
 export interface ToolItem {
@@ -21,6 +22,15 @@ const COVER = '/images/miniportadas'
 
 export const WORK_ITEMS: WorkItem[] = [
   { name: 'Momentun Digital', kind: 'Web del estudio', description: 'La web que estás viendo: qué hago, cómo trabajo y un diagnóstico gratuito de 30 minutos para empezar.', url: 'https://momentundigital.com/', host: 'momentundigital.com', image: `${IMG}/momentun.jpg` },
+  {
+    name: 'Pablo Quijada',
+    kind: 'Landing de preparación física',
+    description: 'Web de presentación para un preparador físico de futbolistas, con vídeos y acceso directo a contacto.',
+    url: 'https://pabloquijada.com/',
+    host: 'pabloquijada.com',
+    image: `${IMG}/pablo-quijada.webp`,
+    imageAlt: 'Pablo Quijada en el campo, junto al lema Entrena para el fútbol',
+  },
   { name: 'Agua Santa', kind: 'Tienda online de moda', description: 'Marca andaluza nacida en 2005 en La Bobadilla (Jaén). Colección por categorías, carrito y cuentas de cliente.', url: 'https://agua-santa.com/', host: 'agua-santa.com', image: `${IMG}/aguasanta.jpg` },
   { name: 'Kreativa3D', kind: 'Tienda online', description: 'Taller de impresión 3D en Almería: regalos con nombre, personalizador 3D en la propia web y pedidos por WhatsApp.', url: 'https://kreativa3d.momentundigital.com/', host: 'kreativa3d.momentundigital.com', image: `${IMG}/kreativa.jpg` },
   { name: 'AOVE Digital', kind: 'Web de marca', description: 'Web y guías para que almazaras y cooperativas vendan su aceite online, con demo interactiva de ficha de producto.', url: 'https://aovedigital.es/', host: 'aovedigital.es', image: `${IMG}/aove.jpg` },

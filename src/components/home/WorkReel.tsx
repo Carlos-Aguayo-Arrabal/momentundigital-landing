@@ -67,7 +67,7 @@ export function WorkReel({ items }: Props) {
           <div className="md-reel" ref={reelRef}>
             {items.map((item) => (
               <a key={item.host} className="md-card" href={item.url} target="_blank" rel="noopener noreferrer">
-                <div className="md-shot"><div className="md-bar"><i /><i /><i /><span>{item.host}</span></div><Image src={item.image} alt={`Captura de ${item.name}`} width={1200} height={759} sizes="(max-width: 760px) 80vw, 500px" /></div>
+                <div className="md-shot"><div className="md-bar"><i /><i /><i /><span>{item.host}</span></div><Image src={item.image} alt={item.imageAlt ?? `Captura de ${item.name}`} width={1200} height={759} sizes="(max-width: 760px) 80vw, 500px" /></div>
                 <span className="md-meta">{item.kind}</span>
                 <h3>{item.name}</h3>
                 <p>{item.description}</p>
