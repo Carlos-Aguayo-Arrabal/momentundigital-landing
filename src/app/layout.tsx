@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics'
 import { Inter_Tight } from 'next/font/google'
 import './globals.css'
-import './brand.css'
 
 const interTight = Inter_Tight({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-inter-tight', display: 'swap' })
 
