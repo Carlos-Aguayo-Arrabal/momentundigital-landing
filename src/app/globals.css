@@ -569,7 +569,7 @@ body{background:var(--md-cream);overflow-x:clip}
 
 /* Cabecera */
 .md-header{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px max(4vw,16px);background:rgba(239,236,229,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--md-line);color:var(--md-ink);font-family:var(--md-font)}
-.md-header-overlay{position:fixed;inset:0 0 auto;background:transparent;backdrop-filter:none;border:0;color:var(--fx,#fff);transition:color .3s}
+.md-header-overlay{position:fixed;inset:0 0 auto;background:var(--fb,transparent);backdrop-filter:none;border:0;color:var(--fx,#fff);transition:color .3s,background-color .3s}
 .md-header-overlay .md-cta{box-shadow:inset 0 0 0 1.5px currentColor}
 .md-brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em;text-decoration:none;font-size:15px;color:inherit}
 .md-brand b{display:grid;place-items:center;width:32px;height:32px;border:1.5px solid currentColor;font-size:12px;letter-spacing:0}
