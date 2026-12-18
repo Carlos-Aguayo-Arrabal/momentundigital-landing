@@ -4,7 +4,7 @@ import { ABOUT_PAGE } from '@/config/pageContent'
 import { organizationNode } from '@/lib/structured-data'
 import { SITE_URL, ORGANIZATION_ID } from '@/config/site'
 
-export const metadata: Metadata = { title: 'Sobre nosotros', description: ABOUT_PAGE.description, alternates: { canonical: ABOUT_PAGE.path }, openGraph: { title: `${ABOUT_PAGE.title} | MOMENTUNDIGITAL`, description: ABOUT_PAGE.description, url: ABOUT_PAGE.path, type: 'website', images: ['/images/momentun-hero-system.png'] } }
+export const metadata: Metadata = { title: 'Sobre nosotros', description: ABOUT_PAGE.description, alternates: { canonical: ABOUT_PAGE.path }, openGraph: { title: `${ABOUT_PAGE.title} | MOMENTUNDIGITAL`, description: ABOUT_PAGE.description, url: ABOUT_PAGE.path, type: 'website', images: ['/images/momentun-hero-system.jpg'] } }
 
 export default function AboutPage() {
   const schema = { '@context': 'https://schema.org', '@graph': [

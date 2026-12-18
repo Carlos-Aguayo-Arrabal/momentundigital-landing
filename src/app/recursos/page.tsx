@@ -6,7 +6,7 @@ import { resourceContent } from '@/config/resourceContent'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { SiteFooter } from '@/components/site/SiteFooter'
 
-export const metadata: Metadata = { title: 'Guías sobre SaaS, MVP y automatización con IA', description: 'Recursos prácticos para tomar mejores decisiones antes de desarrollar un SaaS, definir un MVP o automatizar procesos con IA.', alternates: { canonical: '/recursos' }, openGraph: { title: 'Guías sobre SaaS, MVP y automatización con IA', description: 'Recursos prácticos para tomar mejores decisiones antes de desarrollar un SaaS, definir un MVP o automatizar procesos con IA.', url: '/recursos', type: 'website', images: ['/images/momentun-hero-system.png'] } }
+export const metadata: Metadata = { title: 'Guías sobre SaaS, MVP y automatización con IA', description: 'Recursos prácticos para tomar mejores decisiones antes de desarrollar un SaaS, definir un MVP o automatizar procesos con IA.', alternates: { canonical: '/recursos' }, openGraph: { title: 'Guías sobre SaaS, MVP y automatización con IA', description: 'Recursos prácticos para tomar mejores decisiones antes de desarrollar un SaaS, definir un MVP o automatizar procesos con IA.', url: '/recursos', type: 'website', images: ['/images/momentun-hero-system.jpg'] } }
 export default function ResourcesPage() {
   const resources = Object.values(resourceContent)
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://momentundigital.com'

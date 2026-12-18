@@ -12,7 +12,7 @@ export function organizationNode(): SchemaNode {
   return {
     '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME, alternateName: 'Momentun Digital', url: SITE_URL, description: SITE_DESCRIPTION,
     logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png`, width: 512, height: 512 },
-    image: `${SITE_URL}/images/momentun-hero-system.png`, email: CONTACT_EMAIL, address: ADDRESS, areaServed: SPAIN,
+    image: `${SITE_URL}/images/momentun-hero-system.jpg`, email: CONTACT_EMAIL, address: ADDRESS, areaServed: SPAIN,
     founder: { '@type': 'Person', '@id': `${SITE_URL}/#founder`, name: FOUNDER_NAME, url: `${SITE_URL}/sobre-nosotros` },
     contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: CONTACT_EMAIL, url: `${SITE_URL}/contacto`, areaServed: 'ES', availableLanguage: 'es' },
     brand: { '@type': 'Brand', name: 'AOVE Digital', url: 'https://aovedigital.es/' },
@@ -23,7 +23,7 @@ export function organizationNode(): SchemaNode {
 function businessNode(): SchemaNode {
   return {
     '@type': 'ProfessionalService', '@id': `${SITE_URL}/#business`, name: SITE_NAME, url: SITE_URL, email: CONTACT_EMAIL, description: SITE_DESCRIPTION,
-    image: `${SITE_URL}/images/momentun-hero-system.png`, address: ADDRESS, areaServed: SPAIN, parentOrganization: { '@id': ORGANIZATION_ID }, sameAs: SOCIAL_PROFILES,
+    image: `${SITE_URL}/images/momentun-hero-system.jpg`, address: ADDRESS, areaServed: SPAIN, parentOrganization: { '@id': ORGANIZATION_ID }, sameAs: SOCIAL_PROFILES,
     serviceType: ['Tiendas online', 'Desarrollo web', 'Automatización de procesos con IA', 'Software a medida', 'Desarrollo de MVP'],
   }
 }
