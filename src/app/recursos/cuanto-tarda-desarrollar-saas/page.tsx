@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Cuánto tarda en desarrollarse un SaaS: guía de plazos',
   description: 'Qué fases componen el calendario de un SaaS, qué lo alarga de verdad y qué preguntar antes de aceptar una fecha cerrada.',
   alternates: { canonical: '/recursos/cuanto-tarda-desarrollar-saas' },
-  openGraph: { title: 'Cuánto tarda en desarrollarse un SaaS', description: 'Fases y factores reales de plazo antes de comprometerte con una fecha.', url: '/recursos/cuanto-tarda-desarrollar-saas', type: 'article', images: ['/images/resource-saas-planning.png'] },
+  openGraph: { title: 'Cuánto tarda en desarrollarse un SaaS', description: 'Fases y factores reales de plazo antes de comprometerte con una fecha.', url: '/recursos/cuanto-tarda-desarrollar-saas', type: 'article', images: ['/images/resource-saas-timeline.jpg'] },
 }
 
 export default function Page() { return <ResourceArticle content={resourceContent['cuanto-tarda-desarrollar-saas']} /> }
