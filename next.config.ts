@@ -40,13 +40,15 @@ const nextConfig: NextConfig = {
       fallback: [],
     }
   },
-  // Rutas en inglés que los agentes suelen probar
   async redirects() {
     return [
+      // Rutas en inglés que los agentes suelen probar
       { source: '/about', destination: '/sobre-nosotros', permanent: true },
       { source: '/contact', destination: '/contacto', permanent: true },
       { source: '/terms', destination: '/aviso-legal', permanent: true },
       { source: '/privacy', destination: '/privacidad', permanent: true },
+      // Portadas de guías que antes eran PNG
+      { source: '/images/resource-:name([a-z-]+).png', destination: '/images/resource-:name.jpg', permanent: true },
     ]
   },
   async headers() {
